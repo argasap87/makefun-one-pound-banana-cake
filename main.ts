@@ -72,13 +72,20 @@ function main(): void {
       `recipe must contain exactly 2 numbered variations, got ${variationNumbers.length}`
     );
   }
-  // Exactly three tips, numbered 1), 2) and 3) under TIPS, covering the
-  // moist crumb, the even rise and the banana flavour.
+  // Exactly three tips, numbered 1), 2) and 3) under TIPS — and no
+  // fourth one hiding behind them — covering the moist crumb, the
+  // even rise and the banana flavour.
   const tips = RECIPE.split("TIPS:")[1] ?? "";
-  for (const n of ["1)", "2)", "3)"]) {
-    if (!tips.includes(n)) {
-      fail(`recipe must contain tip ${n}`);
-    }
+  const tipNumbers = tips.match(/\d+\)/g) ?? [];
+  if (
+    tipNumbers.length !== 3 ||
+    tipNumbers[0] !== "1)" ||
+    tipNumbers[1] !== "2)" ||
+    tipNumbers[2] !== "3)"
+  ) {
+    fail(
+      `recipe must contain exactly 3 numbered tips, got ${tipNumbers.length}`
+    );
   }
   for (const topic of ["Moist crumb", "Even rise", "Banana flavour"]) {
     if (!tips.includes(topic)) {
