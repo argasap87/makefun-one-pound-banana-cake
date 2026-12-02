@@ -59,10 +59,18 @@ function main(): void {
       fail(`recipe is missing a time/temperature marker: ${marker}`);
     }
   }
-  // Exactly two variations, numbered 1) and 2) under VARIATIONS.
+  // Exactly two variations, numbered 1) and 2) under VARIATIONS — and
+  // no third one hiding behind them.
   const variations = RECIPE.split("VARIATIONS:")[1]?.split("TIPS:")[0] ?? "";
-  if (!variations.includes("1)") || !variations.includes("2)")) {
-    fail("recipe must contain exactly 2 numbered variations");
+  const variationNumbers = variations.match(/\d+\)/g) ?? [];
+  if (
+    variationNumbers.length !== 2 ||
+    variationNumbers[0] !== "1)" ||
+    variationNumbers[1] !== "2)"
+  ) {
+    fail(
+      `recipe must contain exactly 2 numbered variations, got ${variationNumbers.length}`
+    );
   }
   // Exactly three tips, numbered 1), 2) and 3) under TIPS, covering the
   // moist crumb, the even rise and the banana flavour.
